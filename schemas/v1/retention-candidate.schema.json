@@ -1,0 +1,49 @@
+{
+  "$defs": {
+    "LifecycleState": {
+      "enum": [
+        "active",
+        "on_hold",
+        "expired",
+        "purge_requested"
+      ],
+      "title": "LifecycleState",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "eligible_for_review": {
+      "title": "Eligible For Review",
+      "type": "boolean"
+    },
+    "evidence_hash": {
+      "title": "Evidence Hash",
+      "type": "string"
+    },
+    "evidence_id": {
+      "maxLength": 4096,
+      "minLength": 1,
+      "title": "Evidence Id",
+      "type": "string"
+    },
+    "reason": {
+      "maxLength": 4096,
+      "minLength": 1,
+      "title": "Reason",
+      "type": "string"
+    },
+    "state": {
+      "$ref": "#/$defs/LifecycleState"
+    }
+  },
+  "required": [
+    "evidence_id",
+    "evidence_hash",
+    "state",
+    "eligible_for_review",
+    "reason"
+  ],
+  "title": "RetentionCandidate",
+  "type": "object"
+}

@@ -1,0 +1,100 @@
+{
+  "$defs": {
+    "AuditEventType": {
+      "enum": [
+        "evidence_recorded",
+        "reference_recorded",
+        "lifecycle_recorded",
+        "integrity_verified",
+        "retention_reviewed"
+      ],
+      "title": "AuditEventType",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One sealed entry in a tenant-scoped hash-linked audit journal.",
+  "properties": {
+    "actor_class": {
+      "pattern": "^[a-z][a-z0-9_]{1,63}$",
+      "title": "Actor Class",
+      "type": "string"
+    },
+    "entry_hash": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Entry Hash"
+    },
+    "entry_id": {
+      "anyOf": [
+        {
+          "pattern": "^[a-z][a-z0-9_]{1,63}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Entry Id"
+    },
+    "event_payload": {
+      "additionalProperties": true,
+      "title": "Event Payload",
+      "type": "object"
+    },
+    "event_type": {
+      "$ref": "#/$defs/AuditEventType"
+    },
+    "occurred_at": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$",
+      "title": "Occurred At",
+      "type": "string"
+    },
+    "previous_entry_hash": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Previous Entry Hash"
+    },
+    "schema_version": {
+      "const": "ccm.ledger/v1",
+      "default": "ccm.ledger/v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "sequence": {
+      "minimum": 1,
+      "title": "Sequence",
+      "type": "integer"
+    },
+    "tenant_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+      "title": "Tenant Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "tenant_id",
+    "sequence",
+    "event_type",
+    "actor_class",
+    "occurred_at",
+    "event_payload"
+  ],
+  "title": "JournalEntry",
+  "type": "object"
+}

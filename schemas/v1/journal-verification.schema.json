@@ -1,0 +1,57 @@
+{
+  "$defs": {
+    "VerificationCode": {
+      "enum": [
+        "valid",
+        "empty",
+        "tenant_mismatch",
+        "sequence_gap",
+        "previous_hash_mismatch",
+        "entry_hash_mismatch"
+      ],
+      "title": "VerificationCode",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "checked_entries": {
+      "minimum": 0,
+      "title": "Checked Entries",
+      "type": "integer"
+    },
+    "code": {
+      "$ref": "#/$defs/VerificationCode"
+    },
+    "detail": {
+      "maxLength": 4096,
+      "minLength": 1,
+      "title": "Detail",
+      "type": "string"
+    },
+    "head_hash": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Head Hash"
+    },
+    "valid": {
+      "title": "Valid",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "valid",
+    "code",
+    "checked_entries",
+    "detail"
+  ],
+  "title": "JournalVerification",
+  "type": "object"
+}

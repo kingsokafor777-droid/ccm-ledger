@@ -1,0 +1,106 @@
+{
+  "$defs": {
+    "LifecycleAction": {
+      "enum": [
+        "retention_reviewed",
+        "hold_placed",
+        "hold_released",
+        "expired",
+        "purge_requested"
+      ],
+      "title": "LifecycleAction",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Append-only evidence retention, hold, expiry, or purge-request event.",
+  "properties": {
+    "action": {
+      "$ref": "#/$defs/LifecycleAction"
+    },
+    "actor_class": {
+      "pattern": "^[a-z][a-z0-9_]{1,63}$",
+      "title": "Actor Class",
+      "type": "string"
+    },
+    "event_hash": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Event Hash"
+    },
+    "event_id": {
+      "anyOf": [
+        {
+          "pattern": "^[a-z][a-z0-9_]{1,63}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Event Id"
+    },
+    "evidence_hash": {
+      "title": "Evidence Hash",
+      "type": "string"
+    },
+    "occurred_at": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$",
+      "title": "Occurred At",
+      "type": "string"
+    },
+    "previous_event_hash": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Previous Event Hash"
+    },
+    "reason": {
+      "maxLength": 4096,
+      "minLength": 1,
+      "title": "Reason",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "ccm.ledger/v1",
+      "default": "ccm.ledger/v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "sequence": {
+      "minimum": 1,
+      "title": "Sequence",
+      "type": "integer"
+    },
+    "tenant_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+      "title": "Tenant Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "tenant_id",
+    "evidence_hash",
+    "sequence",
+    "action",
+    "occurred_at",
+    "actor_class",
+    "reason"
+  ],
+  "title": "LifecycleEvent",
+  "type": "object"
+}

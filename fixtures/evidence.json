@@ -1,0 +1,20 @@
+[
+  {
+    "content_hash": "sha256:5c21523c1be832e6fa72d2fd94be4fc61a616727d95a631895a52c2d0c1816f0",
+    "evidence_id": "evidence_e38db745b28ca34377253171",
+    "expires_at": "2026-09-21T00:00:00Z",
+    "kind": "collection_snapshot",
+    "observed_at": "2026-08-21T17:42:00Z",
+    "payload": {
+      "coverage": "complete",
+      "source_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "retention_until": "2026-12-31T00:00:00Z",
+    "schema_version": "ccm.ledger/v1",
+    "source_locator": "fixtures/subscription-snapshot.bundle.json",
+    "source_system": "ccm_azure",
+    "subject_id": "22222222-2222-4222-8222-222222222222",
+    "subject_type": "azure_subscription",
+    "tenant_id": "11111111-1111-4111-8111-111111111111"
+  }
+]

@@ -1,0 +1,121 @@
+{
+  "$defs": {
+    "EvidenceKind": {
+      "enum": [
+        "collection_snapshot",
+        "normalized_facts",
+        "assessment_input",
+        "audit_export",
+        "supporting_document"
+      ],
+      "title": "EvidenceKind",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Immutable, content-addressed evidence metadata and safe canonical payload.",
+  "properties": {
+    "content_hash": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Content Hash"
+    },
+    "evidence_id": {
+      "anyOf": [
+        {
+          "pattern": "^[a-z][a-z0-9_]{1,63}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Evidence Id"
+    },
+    "expires_at": {
+      "anyOf": [
+        {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Expires At"
+    },
+    "kind": {
+      "$ref": "#/$defs/EvidenceKind"
+    },
+    "observed_at": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$",
+      "title": "Observed At",
+      "type": "string"
+    },
+    "payload": {
+      "additionalProperties": true,
+      "title": "Payload",
+      "type": "object"
+    },
+    "retention_until": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$",
+      "title": "Retention Until",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "ccm.ledger/v1",
+      "default": "ccm.ledger/v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "source_locator": {
+      "maxLength": 4096,
+      "minLength": 1,
+      "title": "Source Locator",
+      "type": "string"
+    },
+    "source_system": {
+      "pattern": "^[a-z][a-z0-9_]{1,63}$",
+      "title": "Source System",
+      "type": "string"
+    },
+    "subject_id": {
+      "maxLength": 4096,
+      "minLength": 1,
+      "title": "Subject Id",
+      "type": "string"
+    },
+    "subject_type": {
+      "pattern": "^[a-z][a-z0-9_]{1,63}$",
+      "title": "Subject Type",
+      "type": "string"
+    },
+    "tenant_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+      "title": "Tenant Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "tenant_id",
+    "kind",
+    "subject_type",
+    "subject_id",
+    "observed_at",
+    "retention_until",
+    "source_system",
+    "source_locator",
+    "payload"
+  ],
+  "title": "EvidenceObject",
+  "type": "object"
+}

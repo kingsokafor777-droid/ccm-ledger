@@ -1,0 +1,92 @@
+{
+  "$defs": {
+    "ReferenceRelation": {
+      "enum": [
+        "collected_from",
+        "supports",
+        "derived_from",
+        "attached_to"
+      ],
+      "title": "ReferenceRelation",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Immutable association from a sealed evidence object to another CCM subject.",
+  "properties": {
+    "content_hash": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Content Hash"
+    },
+    "evidence_hash": {
+      "title": "Evidence Hash",
+      "type": "string"
+    },
+    "metadata": {
+      "additionalProperties": true,
+      "title": "Metadata",
+      "type": "object"
+    },
+    "recorded_at": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$",
+      "title": "Recorded At",
+      "type": "string"
+    },
+    "reference_id": {
+      "anyOf": [
+        {
+          "pattern": "^[a-z][a-z0-9_]{1,63}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reference Id"
+    },
+    "relation": {
+      "$ref": "#/$defs/ReferenceRelation"
+    },
+    "schema_version": {
+      "const": "ccm.ledger/v1",
+      "default": "ccm.ledger/v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "target_id": {
+      "maxLength": 4096,
+      "minLength": 1,
+      "title": "Target Id",
+      "type": "string"
+    },
+    "target_type": {
+      "pattern": "^[a-z][a-z0-9_]{1,63}$",
+      "title": "Target Type",
+      "type": "string"
+    },
+    "tenant_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+      "title": "Tenant Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "tenant_id",
+    "evidence_hash",
+    "relation",
+    "target_type",
+    "target_id",
+    "recorded_at"
+  ],
+  "title": "EvidenceReference",
+  "type": "object"
+}
