@@ -30,7 +30,7 @@ class JournalEntry(StrictModel):
     event_type: AuditEventType
     actor_class: StableId
     occurred_at: UTCDateTime
-    event_payload: dict[str, Any]
+    event_payload: dict[str, Any] = Field(json_schema_extra={"additionalProperties": True})
     entry_hash: str | None = None
 
     @field_validator("previous_entry_hash", "entry_hash")

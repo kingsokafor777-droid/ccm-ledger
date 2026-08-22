@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "ccm-ledger"
-version = "0.1.0"
+version = "0.1.1"
 description = "PostgreSQL evidence persistence contracts and deterministic immutable audit-journal verification for continuous control monitoring."
 readme = "README.md"
 requires-python = ">=3.10"

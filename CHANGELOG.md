@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1 — Schema stability correction
+
+* Declared the permissive audit-event payload schema surface explicitly so generated JSON Schema artifacts remain stable across the supported pinned Pydantic environments.
+
 ## 0.1.0 — Initial source release
 
 * Added strict `ccm.ledger/v1` evidence, reference, lifecycle, and audit-journal contracts with canonical content addressing and append-only hash verification.
